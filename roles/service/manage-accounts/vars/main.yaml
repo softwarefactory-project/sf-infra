@@ -44,4 +44,5 @@ bridge_users:
     name: "autkin"
     groups:
       - "{{ admin_group }}"
-    ssh_keys: []
+    ssh_keys:
+      - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGFbDRZ3pr1ufJyYC9wd3654kjgLuC873MXzzp8GVWAf autkin@redhat.com"
