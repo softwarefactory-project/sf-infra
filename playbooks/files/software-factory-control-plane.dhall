@@ -87,7 +87,8 @@ let main_spec =
         , limits = Some SF.Limits::{ cpu = "2000m", memory = "4Gi" }
         }
       , logserver = Some SF.Logserver::{
-        , loopDelay = Some 7
+        -- Purging can race rsync while it is creating the upload's directories.
+        , loopDelay = Some 3600
         , retentionDays = Some 7
         , storage = Some SF.Storage::{ size = "300Gi" }
         }
