@@ -1,6 +1,6 @@
 ---
 # This file contains the secrets needed by the sf-operator
-sf_operator_standalone_release: ada4bdeb05c473528ab1d66282c53365fe02e7db
+sf_operator_standalone_release: bd1e3e358a3f83d5da39252d1347ae76154b114e
 
 # TODO doesn't seem used anywhere
 # refreshed: 2025-03-14
