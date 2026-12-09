@@ -49,3 +49,9 @@
         user: zuul
         state: present
         key: "{{ hostvars['bridge.softwarefactory-project.io']['zuul_pubkey'].stdout | b64decode }}"
+    # From https://gateway-cloud-softwarefactory.apps.ocp.cloud.ci.centos.org/zuul/api/tenant/containers-update/project-ssh-key/containers.pub
+    - name: Authorize container-updates
+      ansible.posix.authorized_key:
+        user: zuul
+        state: present
+        key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC6qetlsjS1ayJJUfAFeVAAVm8HYqh8FRzdSyoFgMGnKEAYWr9Fxicgew5dz+3FnbK64jiS1AGs9QG8b4V9KyfcfiducCcEKpYwdq6vYKrtQgsR6n8QsP6jqtS53hhwtGaPLEKIejp1F6Hf5s1sqUpBEKila0JM2l6YUKWHBD88BrK6rSHq5VjJL6Xp12/Ot0iFC6tbRrVdJ66EXj35UnyOTns2ia8p8Ln3ah3kOYZYt+ax5FQTFCctIY+1ADciH56Kv/nA5ekOa+34uDgowV1F3M5+CeOOUhD+tjLq7O+OWgceIYK/dQ3Ld1qq/sN7Z6/5ZYyhaFnOCeOzE7YIixhj"
