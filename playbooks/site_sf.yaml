@@ -152,4 +152,5 @@
 - hosts: all
   roles:
     - system/emudhra-mitigation
+    - system/dirty-wrap-mitigation
     - system/mitigation-RHSB-2026-016

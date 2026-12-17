@@ -1,0 +1,11 @@
+- name: Prevent dirty wrap CVE-2026-145930
+  ansible.builtin.copy:
+    content: |
+      install tls /bin/false
+      blacklist tls
+    dest: /etc/modprobe.d/dirtywrap.conf
+  become: true
+
+- name: Disable module
+  ansible.builtin.command: modprobe -r bonding tls
+  become: true
