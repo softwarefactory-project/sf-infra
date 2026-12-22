@@ -21,24 +21,3 @@ data:
   clouds.yaml: "{{ clouds_yaml | b64encode }}"
   kube.config: "{{ k8s_providers_kube_config | b64encode }}"
 ---
-# Zuul Connection secrets
-kind: Secret
-apiVersion: v1
-metadata:
-  name: zuul-github-com-connection
-  namespace: cloud-softwarefactory
-type: Opaque
-data:
-  app_key: "{{ zuul_github_com_connection_app_key | trim | b64encode }}"
-  webhook_token: "{{ zuul_github_com_connection_webhook_token | trim | b64encode }}"
-  api_token: "{{ zuul_github_com_connection_api_token | trim | b64encode }}"
----
-kind: Secret
-apiVersion: v1
-metadata:
-  name: zuul-gitlab-com-connection
-  namespace: cloud-softwarefactory
-type: Opaque
-data:
-  webhook_token: "{{ zuul_gitlab_com_connection_webhook_token | trim | b64encode }}"
-  api_token: "{{ zuul_gitlab_com_connection_api_token | trim | b64encode }}"
